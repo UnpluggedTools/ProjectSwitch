@@ -20,7 +20,7 @@ Tested with AdminThemeReno on ProcessWire 3.0.261. AdminThemeUikit desktop suppo
 
 ## Environment colors
 
-Open **Modules → Configure → Project Switch** and enter a six-digit HEX code with or without # or click a color swatch for Localhost, Staging or Live. Save and reload open admin tabs. Your choices apply to the header and menu on this installation, even when projects are shared. When upgrading from 0.1.6, run **Modules → Refresh** first.
+Open **Modules → Configure → Project Switch** and enter a six-digit HEX code with or without # or click a color swatch for Localhost, Staging or Live. Save and reload open admin tabs. Your choices apply to the header and menu on this installation, even when projects are shared.
 
 ## Manage projects
 
