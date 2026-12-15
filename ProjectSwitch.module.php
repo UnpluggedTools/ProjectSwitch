@@ -3,10 +3,14 @@
 class ProjectSwitch extends WireData implements Module, ConfigModule {
     public static function getModuleInfo() {
         return [
-            'title'=>'Project Switch', 'version'=>'0.1.6', 'author'=>'Unplugged',
-            'summary'=>'Switch between ProcessWire projects from the admin header.',
-            'icon'=>'exchange', 'autoload'=>'template=admin', 'singular'=>true,
-            'requires'=>['PHP>=7.4','ProcessWire>=3.0.210']
+            'title' => 'Project Switch',
+            'version' => '0.1.6',
+            'author' => 'Unplugged',
+            'summary' => 'Switch between ProcessWire projects from the admin header.',
+            'icon' => 'exchange',
+            'autoload' => 'template=admin',
+            'singular' => true,
+            'requires' => ['PHP>=7.4', 'ProcessWire>=3.0.210']
         ];
     }
 
