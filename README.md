@@ -53,3 +53,7 @@ These are normal links. Log in separately on each site. Use a distinct sessionNa
 ## Removal
 
 Uninstall the module and remove the optional config line. The shared list is left in place.
+
+## License
+
+Project Switch is available under the [MIT License](LICENSE).
