@@ -1,6 +1,6 @@
 # Project Switch
 
-**0.1.6 Beta** · Unplugged Tools
+**0.1.8 Beta** · Unplugged Tools
 
 Switch between ProcessWire admin panels from the header. Jump from a local site to staging or live, or keep shortcuts to several client projects in one place.
 
@@ -17,6 +17,10 @@ Only superusers can see and edit the menu. Ctrl-click or Cmd-click a destination
 Install the module on each site where you want the menu. You can link to any admin panel, including one without Project Switch.
 
 Tested with AdminThemeReno on ProcessWire 3.0.261. AdminThemeUikit desktop support is experimental.
+
+## Environment colors
+
+Open **Modules → Configure → Project Switch** and enter a six-digit HEX code with or without # or click a color swatch for Localhost, Staging or Live. Save and reload open admin tabs. Your choices apply to the header and menu on this installation, even when projects are shared. When upgrading from 0.1.6, run **Modules → Refresh** first.
 
 ## Manage projects
 

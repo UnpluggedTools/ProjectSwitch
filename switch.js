@@ -21,6 +21,34 @@
   }
 
   function start() {
+    for (const field of document.querySelectorAll('input.ps-hex')) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:10px';
+      const picker = document.createElement('input');
+      picker.type = 'color';
+      picker.setAttribute('aria-label', 'Pick '+field.name.replace('Color','')+' color');
+      picker.style.cssText = 'flex:none;width:48px;height:40px;padding:2px;cursor:pointer';
+      field.style.cssText = 'flex:1;min-width:0;font-family:monospace';
+      field.before(row);
+      row.append(picker, field);
+      const sync = () => {
+        const hex = field.value.replace(/^#/, '');
+        const valid = /^[0-9a-f]{6}$/i.test(hex);
+        field.setCustomValidity(valid ? '' : 'Enter a HEX color such as #32b497.');
+        if (valid) picker.value = '#'+hex;
+      };
+      field.addEventListener('input', sync);
+      field.addEventListener('change', () => {
+        sync();
+        if (!field.validity.customError) field.value = picker.value;
+      });
+      picker.oninput = () => {
+        field.value = picker.value;
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      picker.onchange = () => field.dispatchEvent(new Event('change',{bubbles:true}));
+      sync();
+    }
     const data = window.ProcessWire?.config?.ProjectSwitch || window.config?.ProjectSwitch;
     const host = document.querySelector('#pw-masthead .uk-navbar-right, #masthead #topnav') || document.querySelector('#pw-masthead');
     if (!host || !data || document.querySelector('#ps-trigger')) return;
@@ -28,6 +56,11 @@
       const el = document.createElement(tag);
       if (text) el.textContent = text;
       if (cls) el.className = cls;
+      return el;
+    };
+    const dot = env => {
+      const el = make('i', '', 'ps-dot '+env);
+      if (data.colors?.[env]) el.style.backgroundColor = data.colors[env];
       return el;
     };
     const current = activeProject(data);
@@ -43,7 +76,7 @@
     arrow.setAttribute('height','14');
     arrow.setAttribute('viewBox','0 0 16 16');
     arrow.innerHTML = '<path d="M3 5.5 8 10.5 13 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
-    button.append(make('i','', 'ps-dot '+current.env), make('span',current.label),arrow);
+    button.append(dot(current.env), make('span',current.label),arrow);
     if (host.tagName === 'UL') {
       const li = make('li');
       li.append(button);
@@ -60,7 +93,7 @@
       row.title = p.url;
       row.rel = 'noopener noreferrer';
       if (p === current) row.setAttribute('aria-current','page');
-      row.append(make('i','', 'ps-dot '+p.env),make('span',p.label),make('small',environmentLabel(p.env)));
+      row.append(dot(p.env),make('span',p.label),make('small',environmentLabel(p.env)));
       row.onclick = () => close();
       panel.append(row);
     }

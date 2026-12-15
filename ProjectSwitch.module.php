@@ -1,10 +1,34 @@
 <?php namespace ProcessWire;
 
-class ProjectSwitch extends WireData implements Module, ConfigModule {
+class ProjectSwitch extends WireData implements Module, ConfigurableModule {
+    private const COLORS = ['local'=>'#32b497', 'staging'=>'#df901c', 'live'=>'#e43863'];
+
+    private static function color(string $env, $value): string {
+        return is_string($value) && preg_match('/^#?[0-9a-f]{6}$/iD', $value) ? '#'.ltrim($value, '#') : self::COLORS[$env];
+    }
+
+    public static function getModuleConfigInputfields(array $data) {
+        $form = new InputfieldWrapper();
+        foreach (self::COLORS as $env=>$default) {
+            $key = $env.'Color';
+            $field = wire('modules')->get('InputfieldText');
+            $field->label = ($env==='local' ? 'Localhost' : ucfirst($env)).' color';
+            $field->attr('name', $key);
+            $field->addClass('ps-hex');
+            $field->attr('pattern', '#?[0-9a-fA-F]{6}');
+            $field->attr('title', 'Enter six hex digits, e.g. #32b497');
+            $field->required = true;
+            $field->attr('value', self::color($env, $data[$key] ?? null));
+            $field->columnWidth = $env==='live' ? 34 : 33;
+            $field->notes = 'Default color '.$default;
+            $form->add($field);
+        }
+        return $form;
+    }
     public static function getModuleInfo() {
         return [
             'title' => 'Project Switch',
-            'version' => '0.1.6',
+            'version' => '0.1.8',
             'author' => 'Unplugged',
             'summary' => 'Switch between ProcessWire projects from the admin header.',
             'icon' => 'exchange',
@@ -74,12 +98,17 @@ class ProjectSwitch extends WireData implements Module, ConfigModule {
         }
         try { $items = self::parseList($text); }
         catch (WireException $e) { $items=[]; $this->error($e->getMessage()); }
+        $colors = [];
+        foreach (array_keys(self::COLORS) as $env) {
+            $colors[$env] = self::color($env, $this->get($env.'Color'));
+        }
         $c->js('ProjectSwitch',[
+            'colors'=>$colors,
             'items'=>$items,'current'=>$current,'root'=>$c->urls->root,'shared'=>$file!=='','revision'=>$revision,
             'list'=>$text,'admin'=>$c->urls->admin,'token'=>$csrf->getTokenName('ProjectSwitch'),
             'value'=>$csrf->getTokenValue('ProjectSwitch')
         ]);
         $c->styles->add($c->urls->ProjectSwitch.'switch.css?v=016');
-        $c->scripts->add($c->urls->ProjectSwitch.'switch.js?v=016');
+        $c->scripts->add($c->urls->ProjectSwitch.'switch.js?v=018');
     }
 }
